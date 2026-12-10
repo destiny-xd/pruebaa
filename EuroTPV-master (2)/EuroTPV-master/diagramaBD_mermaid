@@ -1,0 +1,71 @@
+
+erDiagram
+    EMPLEADO ||--o{ VENTA : realiza
+    MESA o|--o{ VENTA : corresponde
+    VENTA ||--|{ LINEA_TICKET : contiene
+    PRODUCTO ||--o{ LINEA_TICKET : aparece_en
+
+    EMPLEADO {
+        int id PK
+        string nombre
+        string email
+        string usuario
+        string password_hash
+        string rol
+
+        datetime fecha_creacion
+        string usuario_creacion
+        datetime fecha_modificacion
+        string usuario_modificacion
+        datetime fecha_baja
+        string usuario_baja
+    }
+
+    VENTA {
+        int id PK
+        datetime fecha_hora
+        int id_empleado FK
+        int id_mesa FK
+        double subtotal
+        int iva_porcentaje
+        double total
+        string metodo_pago
+        string estado
+                
+        datetime fecha_creacion
+        string usuario_creacion
+        datetime fecha_modificacion
+        string usuario_modificacion
+        datetime fecha_baja
+        string usuario_baja
+    }
+
+    MESA {
+        int numero PK
+        string estado
+    }
+
+    LINEA_TICKET {
+        int id PK
+        int id_ticket FK
+        int id_producto FK
+        int cantidad
+        double precio_ud
+        int iva_porcentaje
+    }
+
+    PRODUCTO {
+        int id PK
+        string nombre
+        string categoria
+        double precio
+        int iva_porcentaje
+        boolean activo
+
+        datetime fecha_creacion
+        string usuario_creacion
+        datetime fecha_modificacion
+        string usuario_modificacion
+        datetime fecha_baja
+        string usuario_baja
+    }
